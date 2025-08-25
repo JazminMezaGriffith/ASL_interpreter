@@ -1,0 +1,72 @@
+[gd_scene load_steps=5 format=3 uid="uid://cblqa0yull7hd"]
+
+[ext_resource type="Script" uid="uid://disy5c5t5crw5" path="res://scripts/dictionary_entry.gd" id="1_vfrfp"]
+[ext_resource type="Texture2D" uid="uid://cnlcku6frq46v" path="res://assets/icons/002-play.png" id="2_j4dqi"]
+[ext_resource type="Texture2D" uid="uid://cqc4kr0vnf1j6" path="res://assets/icons/011-edit.png" id="3_2q72s"]
+[ext_resource type="Texture2D" uid="uid://bubx2qcxc8lvh" path="res://assets/icons/010-trash-bin.png" id="4_pxyor"]
+
+[node name="DictionaryEntry" type="PanelContainer"]
+script = ExtResource("1_vfrfp")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="EntryText" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Entry text"
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+process_mode = 1
+layout_mode = 2
+size_flags_vertical = 0
+icon = ExtResource("2_j4dqi")
+
+[node name="EditButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+icon = ExtResource("3_2q72s")
+
+[node name="DeleteButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+icon = ExtResource("4_pxyor")
+
+[node name="EntryDescContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Panel_empty"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/EntryDescContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="EntryDesc" type="Label" parent="MarginContainer/VBoxContainer/EntryDescContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_type_variation = &"Label_small"
+text = "Entry description"
+autowrap_mode = 3
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/EditButton" to="." method="_on_edit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/DeleteButton" to="." method="_on_delete_button_pressed"]

@@ -1,0 +1,630 @@
+[gd_scene load_steps=70 format=3 uid="uid://cyq8uety4a8x3"]
+
+[ext_resource type="PackedScene" uid="uid://qp1ast2q1iac" path="res://assets/meshes/ASL_right_hand.glb" id="1_eyfoh"]
+[ext_resource type="Shader" uid="uid://dmg1bnklhcum" path="res://assets/outline_shader.gdshader" id="2_f0dcq"]
+[ext_resource type="Script" uid="uid://cqtrlnf88dns" path="res://scripts/hand_model_movement.gd" id="2_mu2yt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mu2yt"]
+render_priority = 0
+shader = ExtResource("2_f0dcq")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 5.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2t78x"]
+diffuse_mode = 3
+specular_mode = 2
+roughness = 0.0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ob268"]
+animation = &"v"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3unbj"]
+animation = &"t"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p7x48"]
+animation = &"o"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_c572l"]
+animation = &"u"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_275jf"]
+animation = &"j"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_clwpv"]
+animation = &"y"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_543ir"]
+animation = &"z1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ulb1r"]
+animation = &"a"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k4cud"]
+animation = &"default"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_decb1"]
+animation = &"b"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3g3jr"]
+animation = &"m"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ba2n0"]
+animation = &"s"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rlbtf"]
+animation = &"d"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_urmw2"]
+animation = &"c"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o8xl7"]
+animation = &"q"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_x2ykn"]
+animation = &"l"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wwsxd"]
+animation = &"g"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l1jsa"]
+animation = &"e"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fxgid"]
+animation = &"n"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6fb0h"]
+animation = &"z2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o0k2h"]
+animation = &"z3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ebiiv"]
+animation = &"x"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fbiu3"]
+animation = &"z4"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mkwsq"]
+animation = &"a"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ffqjn"]
+animation = &"z1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8jt02"]
+animation = &"d"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7pflx"]
+animation = &"c"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mocwi"]
+animation = &"b"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_j53yo"]
+animation = &"u"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_sb24g"]
+animation = &"p"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hxe2h"]
+animation = &"k"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s63ww"]
+animation = &"f"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t3up1"]
+animation = &"r"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rw7t8"]
+animation = &"q"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uatpy"]
+animation = &"default"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yn830"]
+animation = &"e"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3ipiu"]
+animation = &"w"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u0m7w"]
+animation = &"r"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_57ysd"]
+animation = &"m"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_da8pm"]
+animation = &"h"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kiut3"]
+animation = &"z2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vo3fx"]
+animation = &"v"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6a6e3"]
+animation = &"l"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2svjk"]
+animation = &"h"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gm6dt"]
+animation = &"g"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8gwk1"]
+animation = &"i"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wgfhg"]
+animation = &"j"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jlgs0"]
+animation = &"z3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s887p"]
+animation = &"x"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xfygd"]
+animation = &"s"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vdy5l"]
+animation = &"n"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p6r35"]
+animation = &"z4"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vev2p"]
+animation = &"o"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fls3s"]
+animation = &"y"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qfae5"]
+animation = &"w"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bcc36"]
+animation = &"t"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uandg"]
+animation = &"p"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0dynt"]
+animation = &"k"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yld2b"]
+animation = &"i"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8n820"]
+animation = &"f"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4sr7i"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_16we8"]
+input_0/name = "pose_default"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "pose_a"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "pose_b"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "pose_c"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "pose_d"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+input_5/name = "pose_e"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+input_6/name = "pose_f"
+input_6/auto_advance = false
+input_6/break_loop_at_end = false
+input_6/reset = true
+input_7/name = "pose_g"
+input_7/auto_advance = false
+input_7/break_loop_at_end = false
+input_7/reset = true
+input_8/name = "pose_h"
+input_8/auto_advance = false
+input_8/break_loop_at_end = false
+input_8/reset = true
+input_9/name = "pose_i"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "pose_j"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "pose_k"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+input_12/name = "pose_l"
+input_12/auto_advance = false
+input_12/break_loop_at_end = false
+input_12/reset = true
+input_13/name = "pose_m"
+input_13/auto_advance = false
+input_13/break_loop_at_end = false
+input_13/reset = true
+input_14/name = "pose_n"
+input_14/auto_advance = false
+input_14/break_loop_at_end = false
+input_14/reset = true
+input_15/name = "pose_o"
+input_15/auto_advance = false
+input_15/break_loop_at_end = false
+input_15/reset = true
+input_16/name = "pose_p"
+input_16/auto_advance = false
+input_16/break_loop_at_end = false
+input_16/reset = true
+input_17/name = "pose_q"
+input_17/auto_advance = false
+input_17/break_loop_at_end = false
+input_17/reset = true
+input_18/name = "pose_r"
+input_18/auto_advance = false
+input_18/break_loop_at_end = false
+input_18/reset = true
+input_19/name = "pose_s"
+input_19/auto_advance = false
+input_19/break_loop_at_end = false
+input_19/reset = true
+input_20/name = "pose_t"
+input_20/auto_advance = false
+input_20/break_loop_at_end = false
+input_20/reset = true
+input_21/name = "pose_u"
+input_21/auto_advance = false
+input_21/break_loop_at_end = false
+input_21/reset = true
+input_22/name = "pose_v"
+input_22/auto_advance = false
+input_22/break_loop_at_end = false
+input_22/reset = true
+input_23/name = "pose_w"
+input_23/auto_advance = false
+input_23/break_loop_at_end = false
+input_23/reset = true
+input_24/name = "pose_x"
+input_24/auto_advance = false
+input_24/break_loop_at_end = false
+input_24/reset = true
+input_25/name = "pose_y"
+input_25/auto_advance = false
+input_25/break_loop_at_end = false
+input_25/reset = true
+input_26/name = "pose_z1"
+input_26/auto_advance = false
+input_26/break_loop_at_end = false
+input_26/reset = true
+input_27/name = "pose_z2"
+input_27/auto_advance = false
+input_27/break_loop_at_end = false
+input_27/reset = true
+input_28/name = "pose_z3"
+input_28/auto_advance = false
+input_28/break_loop_at_end = false
+input_28/reset = true
+input_29/name = "pose_z4"
+input_29/auto_advance = false
+input_29/break_loop_at_end = false
+input_29/reset = true
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_0w4jb"]
+input_0/name = "pose_default"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "pose_a"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "pose_b"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+input_3/name = "pose_c"
+input_3/auto_advance = false
+input_3/break_loop_at_end = false
+input_3/reset = true
+input_4/name = "pose_d"
+input_4/auto_advance = false
+input_4/break_loop_at_end = false
+input_4/reset = true
+input_5/name = "pose_e"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+input_6/name = "pose_f"
+input_6/auto_advance = false
+input_6/break_loop_at_end = false
+input_6/reset = true
+input_7/name = "pose_g"
+input_7/auto_advance = false
+input_7/break_loop_at_end = false
+input_7/reset = true
+input_8/name = "pose_h"
+input_8/auto_advance = false
+input_8/break_loop_at_end = false
+input_8/reset = true
+input_9/name = "pose_i"
+input_9/auto_advance = false
+input_9/break_loop_at_end = false
+input_9/reset = true
+input_10/name = "pose_j"
+input_10/auto_advance = false
+input_10/break_loop_at_end = false
+input_10/reset = true
+input_11/name = "pose_k"
+input_11/auto_advance = false
+input_11/break_loop_at_end = false
+input_11/reset = true
+input_12/name = "pose_l"
+input_12/auto_advance = false
+input_12/break_loop_at_end = false
+input_12/reset = true
+input_13/name = "pose_m"
+input_13/auto_advance = false
+input_13/break_loop_at_end = false
+input_13/reset = true
+input_14/name = "pose_n"
+input_14/auto_advance = false
+input_14/break_loop_at_end = false
+input_14/reset = true
+input_15/name = "pose_o"
+input_15/auto_advance = false
+input_15/break_loop_at_end = false
+input_15/reset = true
+input_16/name = "pose_p"
+input_16/auto_advance = false
+input_16/break_loop_at_end = false
+input_16/reset = true
+input_17/name = "pose_q"
+input_17/auto_advance = false
+input_17/break_loop_at_end = false
+input_17/reset = true
+input_18/name = "pose_r"
+input_18/auto_advance = false
+input_18/break_loop_at_end = false
+input_18/reset = true
+input_19/name = "pose_s"
+input_19/auto_advance = false
+input_19/break_loop_at_end = false
+input_19/reset = true
+input_20/name = "pose_t"
+input_20/auto_advance = false
+input_20/break_loop_at_end = false
+input_20/reset = true
+input_21/name = "pose_u"
+input_21/auto_advance = false
+input_21/break_loop_at_end = false
+input_21/reset = true
+input_22/name = "pose_v"
+input_22/auto_advance = false
+input_22/break_loop_at_end = false
+input_22/reset = true
+input_23/name = "pose_w"
+input_23/auto_advance = false
+input_23/break_loop_at_end = false
+input_23/reset = true
+input_24/name = "pose_x"
+input_24/auto_advance = false
+input_24/break_loop_at_end = false
+input_24/reset = true
+input_25/name = "pose_y"
+input_25/auto_advance = false
+input_25/break_loop_at_end = false
+input_25/reset = true
+input_26/name = "pose_z1"
+input_26/auto_advance = false
+input_26/break_loop_at_end = false
+input_26/reset = true
+input_27/name = "pose_z2"
+input_27/auto_advance = false
+input_27/break_loop_at_end = false
+input_27/reset = true
+input_28/name = "pose_z3"
+input_28/auto_advance = false
+input_28/break_loop_at_end = false
+input_28/reset = true
+input_29/name = "pose_z4"
+input_29/auto_advance = false
+input_29/break_loop_at_end = false
+input_29/reset = true
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_eyfoh"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_8n820")
+nodes/Animation/position = Vector2(-420, -340)
+"nodes/Animation 10/node" = SubResource("AnimationNodeAnimation_ob268")
+"nodes/Animation 10/position" = Vector2(-580, 80)
+"nodes/Animation 11/node" = SubResource("AnimationNodeAnimation_3unbj")
+"nodes/Animation 11/position" = Vector2(-1060, -60)
+"nodes/Animation 12/node" = SubResource("AnimationNodeAnimation_p7x48")
+"nodes/Animation 12/position" = Vector2(-1060, -200)
+"nodes/Animation 13/node" = SubResource("AnimationNodeAnimation_c572l")
+"nodes/Animation 13/position" = Vector2(-420, 80)
+"nodes/Animation 14/node" = SubResource("AnimationNodeAnimation_275jf")
+"nodes/Animation 14/position" = Vector2(-1060, -340)
+"nodes/Animation 15/node" = SubResource("AnimationNodeAnimation_clwpv")
+"nodes/Animation 15/position" = Vector2(-1060, 80)
+"nodes/Animation 16/node" = SubResource("AnimationNodeAnimation_543ir")
+"nodes/Animation 16/position" = Vector2(-420, 220)
+"nodes/Animation 17/node" = SubResource("AnimationNodeAnimation_ulb1r")
+"nodes/Animation 17/position" = Vector2(-420, -480)
+"nodes/Animation 18/node" = SubResource("AnimationNodeAnimation_k4cud")
+"nodes/Animation 18/position" = Vector2(-420, -620)
+"nodes/Animation 19/node" = SubResource("AnimationNodeAnimation_decb1")
+"nodes/Animation 19/position" = Vector2(-580, -480)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_3g3jr")
+"nodes/Animation 2/position" = Vector2(-740, -200)
+"nodes/Animation 20/node" = SubResource("AnimationNodeAnimation_ba2n0")
+"nodes/Animation 20/position" = Vector2(-900, -60)
+"nodes/Animation 21/node" = SubResource("AnimationNodeAnimation_rlbtf")
+"nodes/Animation 21/position" = Vector2(-900, -480)
+"nodes/Animation 22/node" = SubResource("AnimationNodeAnimation_urmw2")
+"nodes/Animation 22/position" = Vector2(-740, -480)
+"nodes/Animation 23/node" = SubResource("AnimationNodeAnimation_o8xl7")
+"nodes/Animation 23/position" = Vector2(-580, -60)
+"nodes/Animation 24/node" = SubResource("AnimationNodeAnimation_x2ykn")
+"nodes/Animation 24/position" = Vector2(-580, -200)
+"nodes/Animation 25/node" = SubResource("AnimationNodeAnimation_wwsxd")
+"nodes/Animation 25/position" = Vector2(-580, -340)
+"nodes/Animation 26/node" = SubResource("AnimationNodeAnimation_l1jsa")
+"nodes/Animation 26/position" = Vector2(-1060, -480)
+"nodes/Animation 27/node" = SubResource("AnimationNodeAnimation_fxgid")
+"nodes/Animation 27/position" = Vector2(-900, -200)
+"nodes/Animation 28/node" = SubResource("AnimationNodeAnimation_6fb0h")
+"nodes/Animation 28/position" = Vector2(-580, 220)
+"nodes/Animation 29/node" = SubResource("AnimationNodeAnimation_o0k2h")
+"nodes/Animation 29/position" = Vector2(-740, 220)
+"nodes/Animation 3/node" = SubResource("AnimationNodeAnimation_ebiiv")
+"nodes/Animation 3/position" = Vector2(-900, 80)
+"nodes/Animation 30/node" = SubResource("AnimationNodeAnimation_fbiu3")
+"nodes/Animation 30/position" = Vector2(-900, 220)
+"nodes/Animation 31/node" = SubResource("AnimationNodeAnimation_mkwsq")
+"nodes/Animation 31/position" = Vector2(-420, 700)
+"nodes/Animation 32/node" = SubResource("AnimationNodeAnimation_ffqjn")
+"nodes/Animation 32/position" = Vector2(-420, 1400)
+"nodes/Animation 33/node" = SubResource("AnimationNodeAnimation_8jt02")
+"nodes/Animation 33/position" = Vector2(-900, 700)
+"nodes/Animation 34/node" = SubResource("AnimationNodeAnimation_7pflx")
+"nodes/Animation 34/position" = Vector2(-740, 700)
+"nodes/Animation 35/node" = SubResource("AnimationNodeAnimation_mocwi")
+"nodes/Animation 35/position" = Vector2(-580, 700)
+"nodes/Animation 36/node" = SubResource("AnimationNodeAnimation_j53yo")
+"nodes/Animation 36/position" = Vector2(-420, 1260)
+"nodes/Animation 37/node" = SubResource("AnimationNodeAnimation_sb24g")
+"nodes/Animation 37/position" = Vector2(-420, 1120)
+"nodes/Animation 38/node" = SubResource("AnimationNodeAnimation_hxe2h")
+"nodes/Animation 38/position" = Vector2(-420, 980)
+"nodes/Animation 39/node" = SubResource("AnimationNodeAnimation_s63ww")
+"nodes/Animation 39/position" = Vector2(-420, 840)
+"nodes/Animation 4/node" = SubResource("AnimationNodeAnimation_t3up1")
+"nodes/Animation 4/position" = Vector2(-740, -60)
+"nodes/Animation 40/node" = SubResource("AnimationNodeAnimation_rw7t8")
+"nodes/Animation 40/position" = Vector2(-580, 1120)
+"nodes/Animation 41/node" = SubResource("AnimationNodeAnimation_uatpy")
+"nodes/Animation 41/position" = Vector2(-420, 560)
+"nodes/Animation 42/node" = SubResource("AnimationNodeAnimation_yn830")
+"nodes/Animation 42/position" = Vector2(-1060, 700)
+"nodes/Animation 43/node" = SubResource("AnimationNodeAnimation_3ipiu")
+"nodes/Animation 43/position" = Vector2(-740, 1260)
+"nodes/Animation 44/node" = SubResource("AnimationNodeAnimation_u0m7w")
+"nodes/Animation 44/position" = Vector2(-740, 1120)
+"nodes/Animation 45/node" = SubResource("AnimationNodeAnimation_57ysd")
+"nodes/Animation 45/position" = Vector2(-740, 980)
+"nodes/Animation 46/node" = SubResource("AnimationNodeAnimation_da8pm")
+"nodes/Animation 46/position" = Vector2(-740, 840)
+"nodes/Animation 47/node" = SubResource("AnimationNodeAnimation_kiut3")
+"nodes/Animation 47/position" = Vector2(-580, 1400)
+"nodes/Animation 48/node" = SubResource("AnimationNodeAnimation_vo3fx")
+"nodes/Animation 48/position" = Vector2(-580, 1260)
+"nodes/Animation 49/node" = SubResource("AnimationNodeAnimation_6a6e3")
+"nodes/Animation 49/position" = Vector2(-580, 980)
+"nodes/Animation 5/node" = SubResource("AnimationNodeAnimation_2svjk")
+"nodes/Animation 5/position" = Vector2(-740, -340)
+"nodes/Animation 50/node" = SubResource("AnimationNodeAnimation_gm6dt")
+"nodes/Animation 50/position" = Vector2(-580, 840)
+"nodes/Animation 51/node" = SubResource("AnimationNodeAnimation_8gwk1")
+"nodes/Animation 51/position" = Vector2(-900, 840)
+"nodes/Animation 52/node" = SubResource("AnimationNodeAnimation_wgfhg")
+"nodes/Animation 52/position" = Vector2(-1060, 840)
+"nodes/Animation 53/node" = SubResource("AnimationNodeAnimation_jlgs0")
+"nodes/Animation 53/position" = Vector2(-740, 1400)
+"nodes/Animation 54/node" = SubResource("AnimationNodeAnimation_s887p")
+"nodes/Animation 54/position" = Vector2(-900, 1260)
+"nodes/Animation 55/node" = SubResource("AnimationNodeAnimation_xfygd")
+"nodes/Animation 55/position" = Vector2(-900, 1120)
+"nodes/Animation 56/node" = SubResource("AnimationNodeAnimation_vdy5l")
+"nodes/Animation 56/position" = Vector2(-900, 980)
+"nodes/Animation 57/node" = SubResource("AnimationNodeAnimation_p6r35")
+"nodes/Animation 57/position" = Vector2(-900, 1400)
+"nodes/Animation 58/node" = SubResource("AnimationNodeAnimation_vev2p")
+"nodes/Animation 58/position" = Vector2(-1060, 980)
+"nodes/Animation 59/node" = SubResource("AnimationNodeAnimation_fls3s")
+"nodes/Animation 59/position" = Vector2(-1060, 1260)
+"nodes/Animation 6/node" = SubResource("AnimationNodeAnimation_qfae5")
+"nodes/Animation 6/position" = Vector2(-740, 80)
+"nodes/Animation 60/node" = SubResource("AnimationNodeAnimation_bcc36")
+"nodes/Animation 60/position" = Vector2(-1060, 1120)
+"nodes/Animation 7/node" = SubResource("AnimationNodeAnimation_uandg")
+"nodes/Animation 7/position" = Vector2(-420, -60)
+"nodes/Animation 8/node" = SubResource("AnimationNodeAnimation_0dynt")
+"nodes/Animation 8/position" = Vector2(-420, -200)
+"nodes/Animation 9/node" = SubResource("AnimationNodeAnimation_yld2b")
+"nodes/Animation 9/position" = Vector2(-900, -340)
+nodes/Blend2/node = SubResource("AnimationNodeBlend2_4sr7i")
+nodes/Blend2/position = Vector2(180, -160)
+nodes/Transition/node = SubResource("AnimationNodeTransition_16we8")
+nodes/Transition/position = Vector2(-180, -620)
+nodes/Transition2/node = SubResource("AnimationNodeTransition_0w4jb")
+nodes/Transition2/position = Vector2(-180, 560)
+nodes/output/position = Vector2(380, -120)
+node_connections = [&"Blend2", 0, &"Transition", &"Blend2", 1, &"Transition2", &"Transition", 0, &"Animation 18", &"Transition", 1, &"Animation 17", &"Transition", 2, &"Animation 19", &"Transition", 3, &"Animation 22", &"Transition", 4, &"Animation 21", &"Transition", 5, &"Animation 26", &"Transition", 6, &"Animation", &"Transition", 7, &"Animation 25", &"Transition", 8, &"Animation 5", &"Transition", 9, &"Animation 9", &"Transition", 10, &"Animation 14", &"Transition", 11, &"Animation 8", &"Transition", 12, &"Animation 24", &"Transition", 13, &"Animation 2", &"Transition", 14, &"Animation 27", &"Transition", 15, &"Animation 12", &"Transition", 16, &"Animation 7", &"Transition", 17, &"Animation 23", &"Transition", 18, &"Animation 4", &"Transition", 19, &"Animation 20", &"Transition", 20, &"Animation 11", &"Transition", 21, &"Animation 13", &"Transition", 22, &"Animation 10", &"Transition", 23, &"Animation 6", &"Transition", 24, &"Animation 3", &"Transition", 25, &"Animation 15", &"Transition", 26, &"Animation 16", &"Transition", 27, &"Animation 28", &"Transition", 28, &"Animation 29", &"Transition", 29, &"Animation 30", &"Transition2", 0, &"Animation 41", &"Transition2", 1, &"Animation 31", &"Transition2", 2, &"Animation 35", &"Transition2", 3, &"Animation 34", &"Transition2", 4, &"Animation 33", &"Transition2", 5, &"Animation 42", &"Transition2", 6, &"Animation 39", &"Transition2", 7, &"Animation 50", &"Transition2", 8, &"Animation 46", &"Transition2", 9, &"Animation 51", &"Transition2", 10, &"Animation 52", &"Transition2", 11, &"Animation 38", &"Transition2", 12, &"Animation 49", &"Transition2", 13, &"Animation 45", &"Transition2", 14, &"Animation 56", &"Transition2", 15, &"Animation 58", &"Transition2", 16, &"Animation 37", &"Transition2", 17, &"Animation 40", &"Transition2", 18, &"Animation 44", &"Transition2", 19, &"Animation 55", &"Transition2", 20, &"Animation 60", &"Transition2", 21, &"Animation 36", &"Transition2", 22, &"Animation 48", &"Transition2", 23, &"Animation 43", &"Transition2", 24, &"Animation 54", &"Transition2", 25, &"Animation 59", &"Transition2", 26, &"Animation 32", &"Transition2", 27, &"Animation 47", &"Transition2", 28, &"Animation 53", &"Transition2", 29, &"Animation 57", &"output", 0, &"Blend2"]
+
+[node name="ASL_right_hand" instance=ExtResource("1_eyfoh")]
+process_mode = 3
+script = ExtResource("2_mu2yt")
+
+[node name="Hand_Right_001" parent="." index="0"]
+process_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.143346, -1.01172, 0.613536)
+
+[node name="Skeleton3D" parent="Hand_Right_001" index="0"]
+bones/0/rotation = Quaternion(0.00477045, 0.947466, -0.0697752, -0.312116)
+bones/1/rotation = Quaternion(0.0704168, 0.00161352, -0.192469, 0.978772)
+bones/2/position = Vector3(-0.0719433, 0.144039, -0.01661)
+bones/2/rotation = Quaternion(-0.121529, -0.163565, 0.137381, 0.969332)
+bones/3/rotation = Quaternion(0.0162734, -0.00836752, -0.0457045, 0.998787)
+bones/4/rotation = Quaternion(-0.0235803, -0.000188234, -0.0122338, 0.999647)
+bones/5/rotation = Quaternion(0.0348224, -0.000636514, -0.0196945, 0.999199)
+bones/6/position = Vector3(0.0404915, 0.204792, -0.0146582)
+bones/6/rotation = Quaternion(-0.145371, 0.0310637, -0.0353224, 0.988258)
+bones/7/rotation = Quaternion(0.0243674, 0.00733282, 0.0311493, 0.999191)
+bones/8/rotation = Quaternion(-0.0448046, 0.00064195, 0.0245126, 0.998695)
+bones/9/rotation = Quaternion(0.0160748, -0.00260144, -0.00108973, 0.999867)
+bones/10/position = Vector3(0.0921218, 0.187966, -0.0179617)
+bones/10/rotation = Quaternion(-0.137149, 0.0610326, -0.152195, 0.976884)
+bones/11/rotation = Quaternion(-0.0485084, -0.00107263, 0.125147, 0.990951)
+bones/12/rotation = Quaternion(-0.0491398, -0.00329405, 0.0225586, 0.998532)
+bones/13/rotation = Quaternion(0.068455, -0.00771593, 0.0324997, 0.997095)
+bones/14/position = Vector3(-0.0124969, 0.198791, -0.0212907)
+bones/14/rotation = Quaternion(-0.0754723, -0.0153769, 0.0316816, 0.996526)
+bones/15/rotation = Quaternion(-0.0146211, -0.0155538, -0.0106066, 0.999716)
+bones/16/rotation = Quaternion(-0.0148088, -0.00520606, 0.0170033, 0.999732)
+bones/17/rotation = Quaternion(-0.0278904, -0.00159255, -0.0318161, 0.999103)
+bones/19/rotation = Quaternion(-0.223789, -0.142099, 0.148293, 0.952752)
+bones/20/rotation = Quaternion(-0.244892, 0.0144397, 0.109999, 0.963182)
+bones/21/rotation = Quaternion(-0.241592, 0.100441, 0.0199723, 0.964959)
+bones/22/position = Vector3(-0.0428103, 0.0139265, -0.0316682)
+bones/22/rotation = Quaternion(-0.13392, -0.276667, 0.582584, 0.752408)
+bones/23/rotation = Quaternion(-0.121948, -0.239895, -0.263937, 0.926238)
+bones/24/rotation = Quaternion(-0.0643866, 0.0107085, -0.044932, 0.996855)
+bones/25/rotation = Quaternion(-0.0717405, 0.00964132, 0.149447, 0.986117)
+
+[node name="Hand_R_001" parent="Hand_Right_001/Skeleton3D" index="0"]
+material_overlay = SubResource("ShaderMaterial_mu2yt")
+surface_material_override/0 = SubResource("StandardMaterial3D_2t78x")
+
+[node name="AnimationPlayer" parent="." index="1"]
+process_mode = 1
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+tree_root = SubResource("AnimationNodeBlendTree_eyfoh")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Blend2/blend_amount = 0.0
+parameters/Transition/current_state = "pose_default"
+parameters/Transition/transition_request = ""
+parameters/Transition/current_index = 0
+parameters/Transition2/current_state = "pose_default"
+parameters/Transition2/transition_request = ""
+parameters/Transition2/current_index = 0

@@ -1,0 +1,411 @@
+[gd_scene load_steps=20 format=3 uid="uid://bofg71fs6qjmi"]
+
+[ext_resource type="Texture2D" uid="uid://dlt0ojww15o0g" path="res://assets/grid_1200x1200.png" id="2_5pajh"]
+[ext_resource type="Script" uid="uid://hwidqc5l3tw7" path="res://scripts/main_menu.gd" id="2_08x4t"]
+[ext_resource type="PackedScene" uid="uid://cyq8uety4a8x3" path="res://scenes/hand_model.tscn" id="2_xyero"]
+[ext_resource type="Script" uid="uid://cw05quthy27pp" path="res://scripts/input_validation.gd" id="3_7wrsi"]
+[ext_resource type="PackedScene" uid="uid://cmdqbgtlv314t" path="res://scenes/add_entry_popup.tscn" id="4_l0ldm"]
+[ext_resource type="Texture2D" uid="uid://deyxg6yss4mt4" path="res://assets/icons/005-pause-fill.png" id="5_1ajci"]
+[ext_resource type="Texture2D" uid="uid://cs8ntlmey7her" path="res://assets/icons/003-play-fill.png" id="5_rcqid"]
+[ext_resource type="Texture2D" uid="uid://d03803ym0hipl" path="res://assets/icons/014-heart.png" id="7_7b55j"]
+[ext_resource type="FontFile" uid="uid://c031yexttthap" path="res://assets/fonts/PixeloidSans-Bold.ttf" id="8_5pajh"]
+[ext_resource type="Texture2D" uid="uid://gu5pqdbi7f7m" path="res://assets/icons/013-dictionary.png" id="9_j7ex8"]
+[ext_resource type="Texture2D" uid="uid://fwhi2tr2vbj2" path="res://assets/icons/007-reset.png" id="10_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://cowjshkpk7d73" path="res://assets/icons/008-zoom-in.png" id="11_hstxw"]
+[ext_resource type="Texture2D" uid="uid://bwof0aoadydnf" path="res://assets/icons/017-reload.png" id="12_7b55j"]
+[ext_resource type="Texture2D" uid="uid://c3inkk62e0yct" path="res://assets/icons/009-zoom-out.png" id="12_8egab"]
+[ext_resource type="Texture2D" uid="uid://b7olhmorv7k3q" path="res://assets/icons/015-heart.png" id="13_7b55j"]
+[ext_resource type="Texture2D" uid="uid://crevaujlew46j" path="res://assets/icons/012-home.png" id="14_5pajh"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8ln24"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_rtw2f"]
+sky_material = SubResource("ProceduralSkyMaterial_8ln24")
+
+[sub_resource type="Environment" id="Environment_oa1go"]
+background_mode = 2
+sky = SubResource("Sky_rtw2f")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="MainMenu" type="Node"]
+script = ExtResource("2_08x4t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+
+[node name="ModelView" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.5
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"Panel_solid"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_type_variation = &"Panel_accent"
+
+[node name="BG_grid" type="TextureRect" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer"]
+layout_mode = 2
+texture = ExtResource("2_5pajh")
+expand_mode = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer"]
+process_mode = 3
+layout_mode = 2
+stretch = true
+mouse_target = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(834, 1054)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport"]
+environment = SubResource("Environment_oa1go")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport"]
+transform = Transform3D(-0.159444, 0.501495, 0.850341, -0.00835374, 0.860644, -0.509138, -0.987172, -0.0882825, -0.133035, 0, 0, 0)
+directional_shadow_blend_splits = true
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport"]
+transform = Transform3D(-0.8182, 0.276578, -0.504037, 0.496749, 0.781467, -0.377557, 0.289465, -0.559297, -0.776786, 0, 0, 0)
+directional_shadow_blend_splits = true
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport"]
+unique_name_in_owner = true
+transform = Transform3D(0.999995, -0.00319699, -0.000563715, 0.00322805, 0.997655, 0.0683624, 0.000343839, -0.0683638, 0.99766, -0.172, -0.474, 0.9)
+current = true
+fov = 70.0
+
+[node name="hand_model" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport" instance=ExtResource("2_xyero")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.156178, -0.839459, 0)
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+size_flags_stretch_ratio = 0.0
+text = "APP INTERPRETE v2.0"
+
+[node name="BottonMenu" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"Panel_solid"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="InputField" type="TextEdit" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer/MarginContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+placeholder_text = "Escribe tu texto aquí y presiona el botón de play!"
+script = ExtResource("3_7wrsi")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+theme_override_constants/separation = 30
+
+[node name="InterpretationOptions" type="GridContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+columns = 3
+
+[node name="Spacer" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("5_rcqid")
+icon_alignment = 1
+
+[node name="Spacer2" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+icon = ExtResource("5_1ajci")
+
+[node name="Spacer3" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+layout_mode = 2
+
+[node name="SaveButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("7_7b55j")
+
+[node name="Spacer4" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+layout_mode = 2
+
+[node name="SpeedButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "x1.0"
+
+[node name="DictionaryButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+process_mode = 3
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("8_5pajh")
+text = " Diccionario"
+icon = ExtResource("9_j7ex8")
+
+[node name="VisualizationOptions" type="GridContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 30
+columns = 3
+
+[node name="Spacer" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+layout_mode = 2
+
+[node name="ChangeHandButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("12_7b55j")
+icon_alignment = 1
+
+[node name="Spacer2" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+layout_mode = 2
+
+[node name="ZoomInButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("11_hstxw")
+
+[node name="Spacer3" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+layout_mode = 2
+
+[node name="ZoomOutButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("12_8egab")
+
+[node name="Spacer4" type="Control" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+layout_mode = 2
+
+[node name="ResetViewButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("10_a8gd2")
+icon_alignment = 1
+
+[node name="Dictionary" type="ColorRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.784314, 0.8, 0.827451, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dictionary"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Dictionary/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("9_j7ex8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_right = 25
+
+[node name="Header" type="HBoxContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 60
+
+[node name="Tittle" type="Label" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "DICCIONARIO"
+
+[node name="Spacer" type="Control" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AddButton" type="Button" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("13_7b55j")
+
+[node name="MenuButton" type="Button" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("14_5pajh")
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelFLAT"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/PanelContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 15
+
+[node name="Entries" type="VBoxContainer" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/PanelContainer/ScrollContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 50
+
+[node name="NoEntriesLabel" type="Label" parent="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/PanelContainer"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "Nada que ver aquí! 
+Agrega una entrada al diccionario primero <3"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AddEntryPopup" parent="CanvasLayer" instance=ExtResource("4_l0ldm")]
+unique_name_in_owner = true
+process_mode = 3
+visible = false
+
+[connection signal="text_changed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/InputField" to="." method="_on_input_fiel_text_changed"]
+[connection signal="text_changed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/InputField" to="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/PanelContainer/MarginContainer/InputField" method="_on_text_changed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InterpretationOptions/SpeedButton" to="." method="_on_speed_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/DictionaryButton" to="." method="_on_dictionary_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions/ChangeHandButton" to="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport/hand_model" method="_on_change_hand_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions/ZoomInButton" to="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport/hand_model" method="_on_zoom_in_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions/ZoomOutButton" to="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport/hand_model" method="_on_zoom_out_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/BottonMenu/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/VisualizationOptions/ResetViewButton" to="CanvasLayer/MarginContainer/VBoxContainer/ModelView/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/PanelContainer/SubViewportContainer/SubViewport/hand_model" method="_on_reset_view_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header/AddButton" to="." method="_on_add_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Dictionary/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Header/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="entry_saved" from="CanvasLayer/AddEntryPopup" to="." method="_on_add_entry_popup_entry_saved"]
